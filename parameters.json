@@ -1,0 +1,17 @@
+{
+  "productivity": {
+    "quality": 98,
+    "assembly": 96,
+    "machining": 64
+  },
+  "cost": {
+    "quality": 96,
+    "assembly": 89,
+    "machining": 67
+  },
+  "safety": {
+    "quality": 65,
+    "assembly": 65,
+    "machining": 78
+  }
+}
