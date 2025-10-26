@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Operational Excellence Dashboard</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; }
+    table { border-collapse: collapse; width: 100%; margin-top: 20px; }
+    th, td { border: 1px solid #ccc; padding: 8px; text-align: center; }
+    th { background-color: #f4f4f4; }
+  </style>
+</head>
+<body>
+  <h1>📊 Operational Excellence Dashboard</h1>
+  <div id="dashboard"></div>
+
+  <script>
+    async function loadData() {
+      const response = await fetch("parameters.json");
+      const data = await response.json();
+
+      let html = "<table><tr><th>Metric</th><th>Quality</th><th>Assembly</th><th>Machining</th></tr>";
+      for (const [metric, values] of Object.entries(data)) {
+        html += `<tr><td>${metric}</td><td>${values.quality}</td><td>${values.assembly}</td><td>${values.machining}</td></tr>`;
+      }
+      html += "</table>";
+      document.getElementById("dashboard").innerHTML = html;
+    }
+
+    setInterval(loadData, 10000); // Refresh every 10 seconds
+    loadData(); // Initial load
+  </script>
+</body>
+</html>
